@@ -1,0 +1,7 @@
+# Local-only material: never part of the published plugin.
+explore/
+submission/
+debug-*.log
+
+node_modules/
+*.tgz

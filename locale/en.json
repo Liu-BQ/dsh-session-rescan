@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Show external sessions live",
+    "description": "Shows sessions written by other dsh processes (headless runs, another terminal) in the running web/desktop UI without a restart: announced on the next poll and grouped under the workspace of their directory, titled from the stored log (re-announced when the model-written title lands a few seconds later), marked as running while the other process writes, and opened live, growing as events are stored instead of freezing on a stopped view."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "dsh-session-rescan",
+  "description": "Show Sessions written by other dsh processes (headless runs, another terminal) in the running web/desktop UI without a restart: announced at once and grouped under the workspace of their directory, titled from the stored log (re-announced when the model-written title lands a few seconds later), and followed live while the other process is still writing (no 'stopped' view; events and usage land as they are stored). Polls the persistence listing, looks at the Session's write lock, and goes through the official api-session remote events, WorkspaceRegistry and SessionController.",
+  "version": "0.3.1",
+  "license": "MIT",
+  "author": "Liu-BQ",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "cordis.patch.yml"
+  ],
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Liu-BQ/dsh-session-rescan.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Liu-BQ/dsh-session-rescan/issues"
+  },
+  "homepage": "https://github.com/Liu-BQ/dsh-session-rescan#readme",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
