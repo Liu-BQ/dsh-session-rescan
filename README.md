@@ -1,10 +1,11 @@
 # dsh-session-rescan
 
 **English**: a host-only plugin for DeepSeek Harness (dsh). Sessions written by *other* dsh processes
-(headless runs, another terminal) show up in the running web/desktop UI within seconds — with their
-title, under the workspace of their directory — and open live while the other process is still writing,
-instead of waiting for a restart and freezing on a "stopped" view. Zero dependencies; [Install](#安装)
-is all you need, the rest of this document is in Chinese.
+(headless runs, another terminal) show up in the running web/desktop UI within seconds — under the
+workspace of their directory — and open live while the other process is still writing, instead of
+waiting for a restart and freezing on a "stopped" view. Zero dependencies, no build step. Install with
+`dsh plugin --profile <web|desktop> add github:Liu-BQ/dsh-session-rescan`, then restart that profile.
+[安装](#安装) has the details; the rest of this document is in Chinese.
 
 让**其他 dsh 进程**（headless 运行、另一个终端）写出的会话，在正在运行的
 dsh web / 桌面端里**几秒内出现并跟着走**：带标题、排在所属工作区分组下、运行期间显示“进行中”，
@@ -51,17 +52,22 @@ headless 是独立进程，直接把会话写进共享的会话存储。正在�
 
 ## 安装
 
-在 dsh 0.3.0-rc.1 和 0.3.0-rc.2（Windows，JSONL 持久化后端）上验证。克隆本仓库，把克隆目录链接进
-要用的 profile：
+在 dsh 0.3.0-rc.1 和 0.3.0-rc.2（Windows，JSONL 持久化后端）上验证。直接从 GitHub 装进要用的 profile：
+
+```
+dsh plugin --profile web add github:Liu-BQ/dsh-session-rescan
+dsh plugin --profile desktop add github:Liu-BQ/dsh-session-rescan
+```
+
+装完重启对应 profile 的 dsh。零依赖、免构建（`lib/index.js` 为纯 ESM；写锁探测借用 dsh 自带的
+Koffi）。
+
+要改源码时，克隆本仓库，把克隆目录链接进 profile：
 
 ```
 git clone https://github.com/Liu-BQ/dsh-session-rescan.git
 dsh plugin --profile web add link:<克隆目录>
-dsh plugin --profile desktop add link:<克隆目录>
 ```
-
-装完重启对应 profile 的 dsh。零依赖（`lib/index.js` 为免构建的纯 ESM；写锁探测借用 dsh 自带的
-Koffi）。
 
 `link:` 安装是一个指向克隆目录的目录联接，改源码后重启 dsh 即生效。反过来，克隆目录一旦移动或
 改名，已安装的 profile 就找不到插件（插件页显示“包不可用”）：把 profile `package.json` 里的
